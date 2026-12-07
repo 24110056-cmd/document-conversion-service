@@ -66,8 +66,8 @@ Toàn bộ tài nguyên được triển khai tại vùng **`us-east-1` (N. Virg
 | :--- | :--- | :--- | :---: |
 | **Phiên 1 (08/12/2026)** | Nghiên cứu đề bài, xác định giới hạn Learner Lab, phân tích dịch vụ AWS, thiết kế luồng xử lý bất đồng bộ và khởi tạo cấu trúc repository GitHub. | `README.md`, `week_1/docs/00_plan.md` | Hoàn thành |
 | **Phiên 2 (09/12/2026)** | Vẽ sơ đồ kiến trúc hệ thống bằng công cụ draw.io theo chuẩn bộ icon AWS và xuất file ảnh chất lượng cao. | `week_1/docs/architecture.png` | Kế hoạch |
-| **Phiên 3 (09/12/2026)** | Khởi động AWS Learner Lab, kiểm tra `LabRole`, khởi tạo S3 Bucket, SQS Main + DLQ, ECR Repository trên `us-east-1` và gắn đủ 2 Tag cho từng tài nguyên. | Tài nguyên AWS hoạt động & bộ ảnh chụp màn hình trong `week_1/docs/` | Kế hoạch |
-| **Phiên 4 (09/12/2026)** | Kiểm tra rà soát bảo mật (không lộ credentials/URL nhạy cảm), cập nhật `week_1/README.md` và `week_1/worklog.md` (≥ 8 giờ). | Hoàn tất toàn bộ hồ sơ Tuần 1 trên GitHub | Kế hoạch |
+| **Phiên 3 (10/12/2026)** | Khởi động AWS Learner Lab, kiểm tra `LabRole`, khởi tạo S3 Bucket, SQS Main + DLQ, ECR Repository trên `us-east-1` và gắn đủ 2 Tag cho từng tài nguyên. | Tài nguyên AWS hoạt động & bộ ảnh chụp màn hình trong `week_1/docs/` | Kế hoạch |
+| **Phiên 4 (11/12/2026)** | Kiểm tra rà soát bảo mật (không lộ credentials/URL nhạy cảm), cập nhật `week_1/README.md` và `week_1/worklog.md` (≥ 8 giờ). | Hoàn tất toàn bộ hồ sơ Tuần 1 trên GitHub | Kế hoạch |
 
 ---
 
