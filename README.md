@@ -1,2 +1,22 @@
-# document-conversion-service
-Xây dựng hệ thống chuyển đổi tài liệu DOCX, XLSX sang PDF và hình ảnh sử dụng AWS Lambda và LibreOffice.
+# Hệ thống chuyển đổi định dạng tài liệu trên AWS Lambda
+- **Mã học phần:** 
+- **Sinh viên:** Đào Nguyên Phương Thảo
+- **MSSV:** 24110056
+- **Repository:** 
+
+Mỗi tuần có thư mục riêng ở cấp repository để giảng viên xem báo cáo tiến độ, mã nguồn, worklog và minh chứng cùng một chỗ. Nội dung báo cáo được nộp trên hệ thống môn học kèm liên kết đến các tệp và commit tương ứng.
+
+| Thư mục | Nội dung |
+|---|---|
+| [`tuan_1/`](week1_1/README.md) |  |
+| [`tuan_2/`](week_2/README.md) |  |
+| [`tuan_3/`](week_3/README.md) |  |
+| [`tuan_4/`](week_4/README.md) |  |
+| [`docs/`](docs/data-sources.md) | |
+
+## Tiến độ đã xác minh
+
+- **Tuần 1:** 
+- **Tuần 2:** 
+- **Tuần 3:** 
+- **Tuần 4:**
