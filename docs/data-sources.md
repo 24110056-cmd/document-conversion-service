@@ -1,0 +1,62 @@
+# Nguồn Dữ Liệu & Đặc Tả Giao Tiếp Hệ Thống (Data Sources & Schemas)
+
+- **Đề tài:** Document Format Conversion Service (DOCX/XLSX → PDF, Images) on AWS Lambda
+- **Sinh viên thực hiện:** Đào Nguyên Phương Thảo — MSSV: `24110056`
+- **Phạm vi áp dụng:** Tài liệu tham chiếu kỹ thuật dùng chung từ Tuần 1 đến Tuần 4.
+
+---
+
+## 1. Đặc tả dữ liệu đầu vào & đầu ra (Document Formats)
+
+| Phân loại | Định dạng (MIME Type) | Giới hạn dung lượng | Nguồn gốc / Công cụ xử lý |
+| :--- | :--- | :---: | :--- |
+| **Tệp nguồn hợp lệ** | `.docx` (`application/vnd.openxmlformats-officedocument.wordprocessingml.document`)<br>`.xlsx` (`application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`) | ≤ 20 MB | Tệp văn phòng chuẩn Office Open XML tải lên qua S3 Presigned URL (`input/`). |
+| **Tệp nguồn lỗi (Corrupt)** | Tệp 0 byte, tệp sai cấu trúc ZIP/XML, hoặc tệp đặt mật khẩu | ≤ 20 MB | Bộ dữ liệu kiểm thử ngoại lệ dùng để xác minh luồng đẩy lỗi sang SQS DLQ. |
+| **Tệp kết quả** | `.pdf` (`application/pdf`)<br>`.png` (`image/png`) / `.jpg` (`image/jpeg`) | Phụ thuộc số trang | Sinh ra từ tiến trình `libreoffice --headless` (và `pdftoppm` cho ảnh), lưu tại `output/`. |
+
+---
+
+## 2. Cấu trúc thông điệp & API Schema (Data Contracts)
+
+### 2.1. API Cấp quyền tải lên (`POST /upload`)
+- **Request Body (JSON):**
+  ```json
+  {
+    "filename": "bao-cao-thuc-tap.docx",
+    "target_format": "pdf"
+  }
+  ```
+- **Response Body (JSON):**
+  ```json
+  {
+    "file_id": "550e8400-e29b-41d4-a716-446655440000",
+    "upload_url": "https://amazonaws.com...",
+    "expires_in": 300
+  }
+  ```
+
+### 2.2. Sự kiện S3 → SQS Queue Message
+Khi tệp tải lên `input/<file_id>/<filename>`, S3 Event Notification đẩy bản tin gốc sang `doc-conversion-queue-24110056` (kèm metadata định dạng đích gắn trên S3 Object `x-amz-meta-target-format`).
+
+### 2.3. API Truy xuất kết quả (`GET /result/{file_id}`)
+- **Response khi hoàn tất (`200 OK`):**
+  ```json
+  {
+    "file_id": "550e8400-e29b-41d4-a716-446655440000",
+    "status": "COMPLETED",
+    "download_url": "https://amazonaws.com...",
+    "timing_ms": {
+      "download": 120,
+      "convert": 3450,
+      "upload": 180
+    }
+  }
+  ```
+
+---
+
+## 3. Tài liệu kỹ thuật AWS & Thư viện tham chiếu chính thức
+- **AWS Lambda Container Images:** Sử dụng base image chính thức từ Amazon ECR Public Gallery (`public.ecr.aws/lambda/python:3.11`) và AWS Lambda Runtime Interface Client (`awslambdaric`).
+- **AWS SDK for Python (`boto3`):** Sử dụng `s3.generate_presigned_url()`, `s3.download_file()`, `s3.upload_file()` và sự kiện `SQSEvent` cho Lambda trigger.
+- **Headless LibreOffice CLI:** Tài liệu tham số dòng lệnh chuyển đổi không giao diện (`--headless`, `--convert-to`, `-env:UserInstallation`).
+- **Ràng buộc AWS Academy Learner Lab:** Giới hạn vùng `us-east-1`, phân quyền qua `LabRole` và chính sách quản lý chi phí theo thẻ `Project`/`Owner`.
