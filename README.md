@@ -1,22 +1,37 @@
-# Hệ thống chuyển đổi định dạng tài liệu trên AWS Lambda
-- **Mã học phần:** CLCO332779
-- **Sinh viên:** Đào Nguyên Phương Thảo
-- **MSSV:** 24110056
-- **Repository:** [24110056-cmd/document-conversion-service](https://github.com/24110056-cmd/document-conversion-service)
+# Document Format Conversion Service (DOCX/XLSX → PDF, Images) on AWS Lambda
 
-Mỗi tuần có thư mục riêng ở cấp repository để giảng viên xem báo cáo tiến độ, mã nguồn, worklog và minh chứng cùng một chỗ. Nội dung báo cáo được nộp trên hệ thống môn học kèm liên kết đến các tệp và commit tương ứng.
+- **Môn học:** Điện toán đám mây (CLCO332779) — Đợt 2, HK1 2026–2027
+- **Giảng viên hướng dẫn:** ThS. Huỳnh Xuân Phụng
+- **Sinh viên thực hiện:** Đào Nguyên Phương Thảo — MSSV: `24110056`
+- **Nhóm:** Serverless (Thực hiện cá nhân)
+- **Repository:** [thaodao0809-tech/document-conversion-service](https://github.com/thaodao0809-tech/document-conversion-service)
 
-| Thư mục | Nội dung |
-|---|---|
-| [`tuan_1/`](week1_1/README.md) |  |
-| [`tuan_2/`](week_2/README.md) |  |
-| [`tuan_3/`](week_3/README.md) |  |
-| [`tuan_4/`](week_4/README.md) |  |
-| [`docs/`](docs/data-sources.md) | |
+---
 
-## Tiến độ đã xác minh
+## 1. Tổng quan dự án
+Hệ thống chuyển đổi định dạng tài liệu văn phòng (`DOCX`, `XLSX` dung lượng ≤ 20 MB) sang `PDF` hoặc hình ảnh (`PNG`/`JPG`) theo kiến trúc Serverless trên AWS. Lõi xử lý sử dụng **Headless LibreOffice** được đóng gói dưới dạng **AWS Lambda Container Image**, kết hợp **SQS** để xử lý bất đồng bộ các tệp dung lượng lớn và cơ chế **Dead-Letter Queue (DLQ)** để cô lập tệp bị hỏng (corrupt files).
 
-- **Tuần 1:** 
-- **Tuần 2:** 
-- **Tuần 3:** 
-- **Tuần 4:**
+---
+
+## 2. Cấu trúc lưu trữ theo tuần
+
+| Thư mục | Nội dung chính | Trạng thái |
+| :--- | :--- | :---: |
+| [`week_1/`](./week_1) | Nghiên cứu dịch vụ AWS, thiết kế kiến trúc, sơ đồ luồng dữ liệu, thiết lập hạ tầng nền tảng (`us-east-1`, `LabRole`, S3, SQS, ECR), gắn tag, worklog và minh chứng Tuần 1. | Hoàn thành |
+| [`week_2/`](./week_2) | Đóng gói Docker Image (LibreOffice + Python), đẩy lên ECR, triển khai Lambda Converter (RAM ≥ 2 GB), API Gateway và kiểm thử đơn vị. | Đang chờ |
+| [`week_3/`](./week_3) | Tích hợp toàn trình, cấu hình bảo mật, giám sát CloudWatch Logs/Metrics và tự động hóa triển khai (IaC). | Đang chờ |
+| [`week_4/`](./week_4) | Kiểm thử tổng thể (file ≤ 20 MB, corrupt files, đo thời gian theo định dạng), tối ưu chi phí, dọn dẹp tài nguyên, báo cáo và video demo. | Đang chờ |
+
+---
+
+## 3. Nhật ký tiến độ đã xác minh
+- **Tuần 1:** Hoàn tất nghiên cứu dịch vụ (Lambda Container Image, ECR, S3, SQS, API Gateway) và ràng buộc AWS Learner Lab. Đã thiết kế kiến trúc bất đồng bộ (S3 Presigned URL + SQS + DLQ), vẽ sơ đồ hệ thống, khởi tạo hạ tầng nền tảng trên vùng `us-east-1` sử dụng `LabRole` có sẵn và gắn đầy đủ tag `Project`/`Owner`. *(Chi tiết xem tại thư mục [`week_1/`](./week_1))*.
+- **Tuần 2:** *(Chưa triển khai)*
+- **Tuần 3:** *(Chưa triển khai)*
+- **Tuần 4:** *(Chưa triển khai)*
+
+---
+
+## 4. Quy tắc bảo mật & Minh bạch AI
+- **Bảo mật thông tin:** Tuyệt đối không lưu trữ `Access Key`, `Secret Key`, `Session Token`, `Presigned URL` còn hiệu lực hoặc thông tin nhạy cảm lên repository.
+- **Minh bạch sử dụng AI:** Các công cụ AI (LLM) chỉ được dùng để tham khảo phương án kiến trúc, chuẩn hóa định dạng tài liệu và gỡ lỗi; mọi cấu hình tài nguyên trên AWS Learner Lab đều do sinh viên trực tiếp triển khai và kiểm chứng.
