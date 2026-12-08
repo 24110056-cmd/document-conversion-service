@@ -46,11 +46,11 @@ Hệ thống áp dụng mô hình **Event-Driven Serverless Architecture** kết
 
 ## 3. Luồng dữ liệu chi tiết (End-to-End Sequence)
 
-1. **Yêu cầu cấp quyền tải lên:** Client gọi `POST /upload` (gửi kèm `filename` và `target_format`) tới **API Gateway** → **API Lambda** tạo `file_id` (UUID), sinh Presigned URL cho đường dẫn `input/<file_id>/<filename>` và trả về cho Client.
+1. **Yêu cầu cấp quyền tải lên:** Client gọi `POST /upload` (gửi kèm `filename` và `target_format`) tới **API Gateway** → **API Lambda** tạo `file_id` (UUID), sinh Presigned URL cho đường dẫn `input/<target_format>/<file_id>/<filename>` và trả về cho Client.
 2. **Tải tệp nguồn lên S3:** Client dùng phương thức `HTTP PUT` tải trực tiếp tệp `DOCX`/`XLSX` (≤ 20 MB) lên **S3 Bucket**.
 3. **Phát sự kiện sang SQS:** Sự kiện `s3:ObjectCreated:*` trên tiền tố `input/` tự động gửi bản tin JSON vào **SQS Main Queue**.
 4. **Chuyển đổi định dạng tài liệu:** **Converter Lambda** nhận bản tin từ SQS:
-   - Tải tệp từ S3 về thư mục `/tmp/<file_id>/`.
+   - Tách chuỗi S3 Key (`input/<target_format>/<file_id>/<filename>`) để lấy định dạng đầu ra (`target_format`) và tải tệp về thư mục `/tmp/<file_id>/`.
    - Ghi nhận mốc thời gian bắt đầu (`t_start`).
    - Gọi lệnh hệ thống: `libreoffice --headless --convert-to <pdf|png> --outdir /tmp/out /tmp/<file_id>/<filename>`.
    - Tính thời gian chuyển đổi (`duration_ms = t_end - t_start`) và ghi log theo loại tệp (`DOCX`/`XLSX`).
