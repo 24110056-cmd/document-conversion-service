@@ -16,7 +16,7 @@ Trước khi khởi tạo bất kỳ tài nguyên nào trên AWS Console, cần 
    - `Project` = `DocConversionService`
    - `Owner` = `24110056`
 3. **Phân quyền (IAM):** Sử dụng trực tiếp `LabRole` có sẵn của Learner Lab (`arn:aws:iam::<ACCOUNT_ID>:role/LabRole`), tuyệt đối không tạo mới IAM User hoặc IAM Role.
-4. **Cấu hình mạng (Network):** Triển khai các dịch vụ Serverless trên hạ tầng mạng mặc định do AWS quản lý (không khởi tạo VPC/NAT Gateway riêng để tối ưu thời gian Cold Start của Lambda và tránh phát sinh chi phí hạ tầng mạng).
+4. **Cấu hình mạng (Network):** Dùng hạ tầng mặc định của AWS; chưa dựng VPC hay NAT Gateway riêng vì bài toán chưa cần subnet nội bộ và để tránh tốn phí.
 
 ---
 
@@ -56,7 +56,7 @@ Triển khai theo thứ tự tạo DLQ trước để lấy ARN gán vào Redriv
    - **Dead-letter queue (Redrive Policy):** `Enabled` → Trỏ tới ARN của `doc-conversion-dlq-24110056`.
    - **Maximum receives:** `2` (thử lại tối đa 2 lần; nếu vẫn lỗi do tệp hỏng/corrupt thì đẩy bản tin sang DLQ).
    - **Tags:** `Project=DocConversionService`, `Owner=24110056`
-- **Minh chứng dự kiến:** `week_1/docs/03-sqs-queues-tags.png`
+   - **Minh chứng dự kiến:** `week_1/docs/03a-sqs-dlq-tags.png`, `week_1/docs/03b-sqs-main-tags.png`
 
 ### 2.4. Khởi tạo Amazon ECR Repository
 - **Tên Repository:** `doc-converter-lambda`
@@ -73,8 +73,8 @@ Triển khai theo thứ tự tạo DLQ trước để lấy ARN gán vào Redriv
 | :---: | :--- | :--- | :---: | :---: | :---: | :--- |
 | 1 | IAM Role | `LabRole` | Global | *(Mặc định)* | Chờ kiểm tra (09/12) | `01-iam-labrole.png` |
 | 2 | S3 Bucket | `doc-conversion-24110056` | `us-east-1` | Chờ gắn | Chờ tạo (09/12) | `02-s3-bucket-tags.png` |
-| 3 | SQS DLQ | `doc-conversion-dlq-24110056` | `us-east-1` | Chờ gắn | Chờ tạo (09/12) | `03-sqs-queues-tags.png` |
-| 4 | SQS Main Queue | `doc-conversion-queue-24110056` | `us-east-1` | Chờ gắn | Chờ tạo (09/12) | `03-sqs-queues-tags.png` |
+| 3 | SQS DLQ | `doc-conversion-dlq-24110056` | `us-east-1` | Chờ gắn | Chờ tạo (09/12) | `03a-sqs-dlq-tags.png` |
+| 4 | SQS Main Queue | `doc-conversion-queue-24110056` | `us-east-1` | Chờ gắn | Chờ tạo (09/12) | `03b-sqs-main-tags.png` |
 | 5 | ECR Repository | `doc-converter-lambda` | `us-east-1` | Chờ gắn | Chờ tạo (09/12) | `04-ecr-repo-tags.png` |
 
 ---
