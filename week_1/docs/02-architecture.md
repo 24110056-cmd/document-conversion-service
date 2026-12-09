@@ -13,6 +13,7 @@
 Hệ thống áp dụng mô hình **Event-Driven Serverless Architecture** kết hợp **Queue-Based Load Leveling** (điều phối tải qua hàng đợi SQS) và **Claim-Check Pattern** (dùng S3 Presigned URL để truyền tải tệp lớn).
 
 *(Sơ đồ kiến trúc trực quan được lưu tại: `week_1/diagrams/architecture.png`)*
+
 ![Kiến trúc tổng thể Document Conversion Service](../diagrams/architecture.png)
 
 ### Các thành phần chính trong kiến trúc:
@@ -53,7 +54,7 @@ Hệ thống áp dụng mô hình **Event-Driven Serverless Architecture** kết
 4. **Chuyển đổi định dạng tài liệu:** **Converter Lambda** nhận bản tin từ SQS:
    - Tách chuỗi S3 Key (`input/<target_format>/<file_id>/<filename>`) để lấy định dạng đầu ra (`target_format`) và tải tệp về thư mục `/tmp/<file_id>/`.
    - Ghi nhận mốc thời gian bắt đầu (`t_start`).
-   - Gọi lệnh hệ thống: `libreoffice --headless --convert-to <pdf|png> --outdir /tmp/out /tmp/<file_id>/<filename>`.
+   - Gọi `libreoffice --headless --convert-to pdf --outdir /tmp/<file_id>/out /tmp/<file_id>/<filename>` (nếu `target_format` là ảnh thì tách tiếp trang PDF bằng `pdftoppm`).
    - Tính thời gian chuyển đổi (`duration_ms = t_end - t_start`) và ghi log theo loại tệp (`DOCX`/`XLSX`).
    - Tải tệp kết quả lên `output/<file_id>/` trên S3 và xóa dữ liệu tạm trong `/tmp`.
 5. **Xử lý lỗi (Error Path):** Nếu tiến trình LibreOffice trả về mã lỗi khác `0` hoặc không sinh ra tệp kết quả, Lambda ném ngoại lệ để SQS thử lại tối đa `2` lần trước khi đẩy bản tin vào **SQS DLQ**.
@@ -64,5 +65,6 @@ Hệ thống áp dụng mô hình **Event-Driven Serverless Architecture** kết
 ---
 
 ## 4. Khai báo minh bạch sử dụng AI
-- **Hỗ trợ từ AI (LLM):** Đề xuất áp dụng mô hình *Presigned URL + SQS + DLQ* để vượt qua các giới hạn kích thước và thời gian chờ của API Gateway; hỗ trợ trình bày bảng quyết định kiến trúc.
-- **Tự thực hiện bởi sinh viên:** Thiết kế chi tiết luồng dữ liệu 6 bước, phân chia tiền tố lưu trữ S3 và chuẩn bị sơ đồ kiến trúc cho hệ thống.
+
+- **Hỗ trợ từ AI (LLM):** Tra cứu giới hạn dịch vụ (API Gateway, SQS, Lambda container) và rà soát câu chữ, bảng quyết định kiến trúc.
+- **Tự thực hiện bởi sinh viên:** Chốt mô hình Presigned URL + SQS + DLQ, thiết kế luồng dữ liệu 6 bước, phân chia tiền tố S3 và vẽ sơ đồ kiến trúc.
