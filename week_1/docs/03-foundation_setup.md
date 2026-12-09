@@ -25,7 +25,7 @@ Trước khi khởi tạo bất kỳ tài nguyên nào trên AWS Console, cần 
 ### 2.1. Kiểm tra IAM `LabRole`
 - **Mục đích:** Xác nhận `LabRole` tồn tại và có các chính sách quyền cần thiết phục vụ cho Lambda, S3, SQS, ECR và CloudWatch ở các tuần tiếp theo.
 - **Thao tác:** Truy cập **IAM → Roles → `LabRole`**, sao chép ARN phục vụ cấu hình triển khai.
-- **Minh chứng dự kiến:** `week_1/docs/01-iam-labrole.png`
+- **Minh chứng dự kiến:** `week_1/evidence/01-iam-labrole.png`
 
 ### 2.2. Khởi tạo Amazon S3 Bucket
 - **Tên Bucket:** `doc-conversion-24110056`
@@ -38,7 +38,7 @@ Trước khi khởi tạo bất kỳ tài nguyên nào trên AWS Console, cần 
   - `input/` — Lưu trữ tệp văn phòng gốc (`DOCX`, `XLSX` ≤ 20 MB).
   - `output/` — Lưu trữ tệp kết quả sau chuyển đổi (`PDF`, `PNG`/`JPG`).
 - **Tags:** `Project=DocConversionService`, `Owner=24110056`
-- **Minh chứng dự kiến:** `week_1/docs/02-s3-bucket-tags.png`
+- **Minh chứng dự kiến:** `week_1/evidence/02-s3-bucket-tags.png`
 
 ### 2.3. Khởi tạo Amazon SQS (Main Queue & Dead-Letter Queue)
 Triển khai theo thứ tự tạo DLQ trước để lấy ARN gán vào Redrive Policy của Main Queue:
@@ -56,14 +56,14 @@ Triển khai theo thứ tự tạo DLQ trước để lấy ARN gán vào Redriv
    - **Dead-letter queue (Redrive Policy):** `Enabled` → Trỏ tới ARN của `doc-conversion-dlq-24110056`.
    - **Maximum receives:** `2` (thử lại tối đa 2 lần; nếu vẫn lỗi do tệp hỏng/corrupt thì đẩy bản tin sang DLQ).
    - **Tags:** `Project=DocConversionService`, `Owner=24110056`
-   - **Minh chứng dự kiến:** `week_1/docs/03a-sqs-dlq-tags.png`, `week_1/docs/03b-sqs-main-tags.png`
+   - **Minh chứng dự kiến:** `week_1/evidence/03a-sqs-dlq-tags.png`, `week_1/evidence/03b-sqs-main-tags.png`
 
 ### 2.4. Khởi tạo Amazon ECR Repository
 - **Tên Repository:** `doc-converter-lambda`
 - **Chế độ hiển thị (Visibility):** `Private`
 - **Tag immutability:** `Disabled` (thuận tiện cập nhật tag `latest` trong quá trình phát triển Tuần 2).
 - **Tags:** `Project=DocConversionService`, `Owner=24110056`
-- **Minh chứng dự kiến:** `week_1/docs/04-ecr-repo-tags.png`
+- **Minh chứng dự kiến:** `week_1/evidence/04-ecr-repo-tags.png`
 
 ---
 
@@ -71,16 +71,16 @@ Triển khai theo thứ tự tạo DLQ trước để lấy ARN gán vào Redriv
 
 | STT | Tài nguyên AWS | Tên định danh | Vùng | Gắn Tag (`Project`/`Owner`) | Trạng thái | File minh chứng |
 | :---: | :--- | :--- | :---: | :---: | :---: | :--- |
-| 1 | IAM Role | `LabRole` | Global | *(Mặc định)* | Chờ kiểm tra (09/12) | `01-iam-labrole.png` |
-| 2 | S3 Bucket | `doc-conversion-24110056` | `us-east-1` | Chờ gắn | Chờ tạo (09/12) | `02-s3-bucket-tags.png` |
-| 3 | SQS DLQ | `doc-conversion-dlq-24110056` | `us-east-1` | Chờ gắn | Chờ tạo (09/12) | `03a-sqs-dlq-tags.png` |
-| 4 | SQS Main Queue | `doc-conversion-queue-24110056` | `us-east-1` | Chờ gắn | Chờ tạo (09/12) | `03b-sqs-main-tags.png` |
-| 5 | ECR Repository | `doc-converter-lambda` | `us-east-1` | Chờ gắn | Chờ tạo (09/12) | `04-ecr-repo-tags.png` |
+| 1 | IAM Role | `LabRole` | Global | *(Mặc định)* | Đã kiểm tra (09/12) | [01-iam-labrole.png](../evidence/01-iam-labrole.png) |
+| 2 | S3 Bucket | `doc-conversion-24110056` | `us-east-1` | Đã gắn | Đã tạo (09/12) | [02-s3-bucket-tags.png](../evidence/02-s3-bucket-tags.png) |
+| 3 | SQS DLQ | `doc-conversion-dlq-24110056` | `us-east-1` | Đã gắn | Đã tạo (09/12) | [03a-sqs-dlq-tags.png](../evidence/03a-sqs-dlq-tags.png) |
+| 4 | SQS Main Queue | `doc-conversion-queue-24110056` | `us-east-1` | Đã gắn | Đã tạo (09/12) | [03b-sqs-main-tags.png](../evidence/03b-sqs-main-tags.png) |
+| 5 | ECR Repository | `doc-converter-lambda` | `us-east-1` | Đã gắn | Đã tạo (09/12) | [04-ecr-repo-tags.png](../evidence/04-ecr-repo-tags.png) |
 
 ---
 
 ## 4. Quy định chụp ảnh minh chứng (Evidence Guidelines)
-Mỗi ảnh chụp màn hình AWS Console lưu vào thư mục `week_1/docs/` phải đảm bảo:
+Mỗi ảnh chụp màn hình AWS Console lưu vào thư mục `week_1/evidence/` phải đảm bảo:
 - Hiển thị rõ **AWS Account ID** ở góc trên bên phải thanh điều hướng.
 - Hiển thị rõ vùng **`N. Virginia` (`us-east-1`)**.
 - Hiển thị rõ **thời gian hệ thống** (ngày/giờ trên thanh tác vụ) và tab **Tags** của tài nguyên.
