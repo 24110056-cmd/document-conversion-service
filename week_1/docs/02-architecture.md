@@ -12,7 +12,7 @@
 
 Hệ thống áp dụng mô hình **Event-Driven Serverless Architecture** kết hợp **Queue-Based Load Leveling** (điều phối tải qua hàng đợi SQS) và **Claim-Check Pattern** (dùng S3 Presigned URL để truyền tải tệp lớn).
 
-*(Sơ đồ kiến trúc trực quan được lưu tại: `week_1/docs/architecture.png`)*
+*(Sơ đồ kiến trúc trực quan được lưu tại: `week_1/docs/diagrams/architecture.png`)*
 
 ### Các thành phần chính trong kiến trúc:
 1. **Lớp giao tiếp (API Layer):**
