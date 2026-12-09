@@ -38,7 +38,7 @@ Xây dựng dịch vụ chuyển đổi định dạng tài liệu văn phòng (
 - **Giới hạn kích thước đầu vào:** Hỗ trợ tệp kiểm thử có dung lượng **≤ 20 MB**.
 
 ### 3.2. Ràng buộc môi trường AWS Academy Learner Lab
-- **Khu vực triển khai (Region):** Chỉ sử dụng `us-east-1` (hoặc `us-west-2`).
+- **Khu vực triển khai (Region):** Chỉ sử dụng `us-east-1`.
 - **Quản lý quyền (IAM):** Bắt buộc sử dụng `LabRole` có sẵn; tuyệt đối không tạo mới IAM User hoặc IAM Role.
 - **Gắn thẻ định danh (Tagging):** Toàn bộ tài nguyên khởi tạo phải gắn đầy đủ 2 thẻ: `Project=DocConversionService` và `Owner=24110056`.
 - **Kiểm soát ngân sách:** Tắt/xóa tài nguyên sau mỗi phiên làm việc nếu không sử dụng và thống kê tổng chi phí thực tế cuối đợt.
