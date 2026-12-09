@@ -20,7 +20,7 @@
 | `10:52` | Kiểm tra `LabRole` | `01-iam-labrole.png` |
 | `11:02` | Tạo S3 `doc-conversion-24110056`, `input/`, `output/`, gắn tag | `02-s3-bucket-tags.png` |
 | `11:06` | Tạo SQS DLQ `doc-conversion-dlq-24110056`, gắn tag | `03a-sqs-dlq-tags.png` |
-| `11:10` | Tạo SQS Main `doc-conversion-queue-24110056`, gắn tag | `03b-sqs-main-tags.png` |
+| `18:34` | Tạo SQS Main `doc-conversion-queue-24110056`, gắn tag | `03b-sqs-main-tags.png` |
 | `11:17` | Tạo ECR `doc-converter-lambda`, gắn tag | `04-ecr-repo-tags.png` |
 
 ## 3. Tổng hợp thời lượng Tuần 1
