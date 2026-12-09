@@ -14,11 +14,11 @@
 | 4 | SQS Main `doc-conversion-queue-24110056` + Tags | `11:10` | `03b-sqs-main-tags.png` |
 | 5 | ECR `doc-converter-lambda` + Tags | `11:17` | `04-ecr-repo-tags.png` |
 
-![IAM LabRole](01-iam-labrole.png)
-![S3 Bucket Tags](02-s3-bucket-tags.png)
-![SQS DLQ Tags](03a-sqs-dlq-tags.png)
-![SQS Main Tags](03b-sqs-main-tags.png)
-![ECR Repo Tags](04-ecr-repo-tags.png)
+![IAM LabRole](../evidence/01-iam-labrole.png)
+![S3 Bucket Tags](../evidence/02-s3-bucket-tags.png)
+![SQS DLQ Tags](../evidence/03a-sqs-dlq-tags.png)
+![SQS Main Tags](../evidence/03b-sqs-main-tags.png)
+![ECR Repo Tags](../evidence/04-ecr-repo-tags.png)
 
 ## 2. Tự rà soát Tuần 1
 
