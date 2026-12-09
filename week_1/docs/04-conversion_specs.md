@@ -27,7 +27,7 @@ Do môi trường AWS Lambda chuẩn chỉ cung cấp hệ điều hành tối g
 1. **Quản lý không gian làm việc tạm (`/tmp`):**
    - Toàn bộ thao tác tải tệp từ S3 và xuất tệp trung gian đều thực hiện trong thư mục riêng biệt `/tmp/<file_id>/`.
    - Cấu hình biến môi trường `HOME=/tmp` (hoặc tham số `-env:UserInstallation=file:///tmp/lo_profile`) để LibreOffice có quyền ghi thư mục cấu hình tạm trên hệ thống tệp chỉ-đọc (read-only) của Lambda.
-   - Bắt buộc giải phóng dung lượng (`shutil.rmtree`) thư mục `/tmp/<file_id>/` trong khối `finally` sau mỗi lần chạy để tránh tràn bộ nhớ khi Lambda tái sử dụng container (Warm Start).
+   - Bắt buộc giải phóng dung lượng (`shutil.rmtree`) thư mục `/tmp/<file_id>/` trong khối `finally` sau mỗi lần chạy để tránh đầy dung lượng `/tmp` khi Lambda tái sử dụng container (Warm Start).
 2. **Hỗ trợ bộ font chữ tiếng Việt (Unicode Fonts):**
    - Cài đặt sẵn các gói font tiêu chuẩn (`fonts-dejavu`, `fonts-liberation`, `fonts-noto-core`) trong `Dockerfile` nhằm tránh lỗi vỡ chữ hoặc hiển thị ký tự ô vuông (`□□□`) khi render văn bản tiếng Việt sang PDF/Ảnh.
 3. **Cấu hình tài nguyên tính toán:**
@@ -48,7 +48,7 @@ Worker ghi nhận 3 mốc thời gian độc lập (đơn vị: mili-giây) cho 
 Các trường hợp tệp đầu vào bị lỗi (tệp 0 byte, sai phần mở rộng giả mạo, cấu trúc XML bên trong bị hỏng, hoặc tệp đặt mật khẩu bảo vệ) được xử lý theo quy trình 3 lớp:
 1. **Kiểm tra sơ bộ (Pre-Validation):** Xác minh kích thước tệp (`> 0 byte` và `≤ 20 MB`) và kiểm tra chữ ký định dạng (magic bytes / cấu trúc ZIP hợp lệ của `.docx`, `.xlsx`) trước khi gọi LibreOffice.
 2. **Bắt lỗi tiến trình (Subprocess Guard):** Thiết lập `timeout` cho lệnh `subprocess.run(..., check=True)` và kiểm tra sự tồn tại của tệp đầu ra sau khi tiến trình kết thúc.
-3. **Cô lập qua SQS DLQ:** Khi phát hiện tệp hỏng, Worker ghi log chi tiết mã lỗi (`CORRUPT_FILE_ERROR`) và trả về trạng thái thất bại để SQS thử lại tối đa `2` lần trước khi đẩy bản tin vào **`doc-conversion-dlq-24110056`**, ngăn chặn vòng lặp vô hạn gây tiêu tốn ngân sách.
+3. **Cô lập qua SQS DLQ:** Khi phát hiện tệp hỏng, Worker ghi log chi tiết mã lỗi (`CORRUPT_FILE_ERROR`) và ném ngoại lệ (raise exception) để SQS thử lại tối đa 2 lần trước khi đẩy bản tin vào **doc-conversion-dlq-24110056**, ngăn chặn vòng lặp vô hạn gây tiêu tốn ngân sách.
 
 ---
 
