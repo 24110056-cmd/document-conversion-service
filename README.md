@@ -17,7 +17,7 @@ Hệ thống chuyển đổi định dạng tài liệu văn phòng (`DOCX`, `XL
 
 | Thư mục | Nội dung chính | Trạng thái |
 | :--- | :--- | :---: |
-| [`week_1/`](./week_1) | Nghiên cứu dịch vụ AWS, thiết kế kiến trúc, sơ đồ luồng dữ liệu, thiết lập hạ tầng nền tảng (`us-east-1`, `LabRole`, S3, SQS, ECR), gắn tag, worklog và minh chứng Tuần 1. | Đang thực hiện |
+| [`week_1/`](./week_1) | Nghiên cứu dịch vụ AWS, thiết kế kiến trúc, sơ đồ luồng dữ liệu, thiết lập hạ tầng nền tảng (`us-east-1`, `LabRole`, S3, SQS, ECR), gắn tag, worklog và minh chứng Tuần 1. | Hoàn thành |
 | [`week_2/`](./week_2) | Đóng gói Docker Image (LibreOffice + Python), đẩy lên ECR, triển khai Lambda Converter (RAM ≥ 2 GB), API Gateway và kiểm thử đơn vị. | Đang chờ |
 | [`week_3/`](./week_3) | Tích hợp toàn trình, cấu hình bảo mật, giám sát CloudWatch Logs/Metrics và tự động hóa triển khai (IaC). | Đang chờ |
 | [`week_4/`](./week_4) | Kiểm thử tổng thể (file ≤ 20 MB, corrupt files, đo thời gian theo định dạng), tối ưu chi phí, dọn dẹp tài nguyên, báo cáo và video demo. | Đang chờ |
@@ -34,4 +34,4 @@ Hệ thống chuyển đổi định dạng tài liệu văn phòng (`DOCX`, `XL
 
 ## 4. Quy tắc bảo mật & Minh bạch AI
 - **Bảo mật thông tin:** Tuyệt đối không lưu trữ `Access Key`, `Secret Key`, `Session Token`, `Presigned URL` còn hiệu lực hoặc thông tin nhạy cảm lên repository.
-- **Minh bạch sử dụng AI:** Các công cụ AI (LLM) chỉ được dùng để tham khảo phương án kiến trúc, chuẩn hóa định dạng tài liệu và gỡ lỗi; mọi cấu hình tài nguyên trên AWS Learner Lab đều do sinh viên trực tiếp triển khai và kiểm chứng.
+- **Minh bạch sử dụng AI:** Các công cụ AI (LLM) chỉ được dùng để tra cứu giới hạn dịch vụ, rà soát câu chữ và hỗ trợ gỡ lỗi; mọi quyết định kiến trúc, sơ đồ và cấu hình tài nguyên trên AWS Learner Lab đều do sinh viên trực tiếp thực hiện và kiểm chứng.
