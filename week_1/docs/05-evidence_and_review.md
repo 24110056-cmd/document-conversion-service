@@ -8,17 +8,11 @@
 
 | STT | Hạng mục | Thời điểm | Tệp |
 | :--- | :--- | :--- | :--- |
-| 1 | IAM `LabRole` | `10:52` | `01-iam-labrole.png` |
-| 2 | S3 `doc-conversion-24110056` + Tags | `11:02` | `02-s3-bucket-tags.png` |
-| 3 | SQS DLQ `doc-conversion-dlq-24110056` + Tags | `11:06` | `03a-sqs-dlq-tags.png` |
-| 4 | SQS Main `doc-conversion-queue-24110056` + Tags | `11:10` | `03b-sqs-main-tags.png` |
-| 5 | ECR `doc-converter-lambda` + Tags | `11:17` | `04-ecr-repo-tags.png` |
-
-![IAM LabRole](../evidence/01-iam-labrole.png)
-![S3 Bucket Tags](../evidence/02-s3-bucket-tags.png)
-![SQS DLQ Tags](../evidence/03a-sqs-dlq-tags.png)
-![SQS Main Tags](../evidence/03b-sqs-main-tags.png)
-![ECR Repo Tags](../evidence/04-ecr-repo-tags.png)
+| 1 | IAM `LabRole` | `10:52` | [01-iam-labrole.png](../evidence/01-iam-labrole.png) |
+| 2 | S3 `doc-conversion-24110056` + Tags | `11:02` | [02-s3-bucket-tags.png](../evidence/02-s3-bucket-tags.png) |
+| 3 | SQS DLQ `doc-conversion-dlq-24110056` + Tags | `11:06` | [03a-sqs-dlq-tags.png](../evidence/03a-sqs-dlq-tags.png) |
+| 4 | SQS Main `doc-conversion-queue-24110056` + Tags | `11:10` | [03b-sqs-main-tags.png](../evidence/03b-sqs-main-tags.png) |
+| 5 | ECR `doc-converter-lambda` + Tags | `11:17` | [04-ecr-repo-tags.png](../evidence/04-ecr-repo-tags.png) |
 
 ## 2. Tự rà soát Tuần 1
 
