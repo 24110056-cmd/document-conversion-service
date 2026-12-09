@@ -1,19 +1,6 @@
-# Worklog — Tuần 1
-
-- **Sinh viên:** MSSV `24110056` (nhóm 1 người)
-- **Đề tài:** Document Format Conversion Service (`DOCX/XLSX → PDF, images` trên Lambda)
-- **Tổng thời lượng:** `8.5` giờ (đạt yêu cầu `≥ 8` giờ/tuần)
-
-| Ngày | Khung giờ | Đầu việc | Sản phẩm | Số giờ |
-| :--- | :--- | :--- | :--- | :---: |
-| `08/12/2026` | `19:00–21:00` | Nghiên cứu dịch vụ (Lambda container, ECR, S3, SQS, API Gateway) & giới hạn Learner Lab | Ghi chú nghiên cứu | `2.0` |
-| `08/12/2026` | `21:00–23:30` | Viết `00`–`04`, chốt luồng `input/<target_format>/<file_id>/` | `week_1/docs/00`–`04` | `2.5` |
-| `09/12/2026` | `08:30–10:00` | Vẽ sơ đồ kiến trúc, xuất ảnh & nhúng vào `02-architecture.md` | `architecture.drawio`, `architecture.png` | `1.5` |
-| `09/12/2026` | `10:45–11:45` | Kiểm tra `LabRole`; tạo S3 (`input/`, `output/`), SQS DLQ, SQS Main, ECR; gắn tag; chụp 5 ảnh; `End Lab` | `week_1/evidence/*.png` | `1.0` |
-| `09/12/2026` | `13:30–15:00` | Hoàn thiện `05`–`08`, `worklog.md`, rà soát `00-plan.md` và `README.md` | `05`–`08`, `worklog.md`, `README.md` | `1.5` |
-| **Tổng** | | | | **`8.5`** |
-
-## Phần có LLM/AI hỗ trợ
-- Gợi ý luồng bất đồng bộ (Presigned URL, SQS + DLQ, tách đường dẫn `input/<target_format>/<file_id>/`).
-- Rà soát tài liệu `00`–`04` và soạn khung `architecture.drawio`, `05`–`08`, `worklog.md`.
-- Tự thực hiện: thao tác AWS Learner Lab (`us-east-1`), chụp minh chứng, xuất ảnh và commit GitHub.
+ngay,sinh_vien,ma_sinh_vien,nhiem_vu,gio_du_kien,gio_thuc_te,trang_thai,minh_chung,ai_ho_tro,ghi_chu
+2026-12-08,MSSV 24110056,24110056,"Nghien cuu dich vu (Lambda container, ECR, S3, SQS, API Gateway) va gioi han Learner Lab",2.0,2.0,Hoan thanh,week_1/docs/01-requirements.md,Co,"Chot vung us-east-1, LabRole, file <= 20 MB"
+2026-12-08,MSSV 24110056,24110056,"Viet 00-04 va chot luong input/<target_format>/<file_id>/",2.5,2.5,Hoan thanh,week_1/docs/02-architecture.md,Co,"AI goi y Presigned URL + SQS + DLQ"
+2026-12-09,MSSV 24110056,24110056,"Ve so do kien truc va chen vao 02-architecture.md",1.5,1.5,Hoan thanh,week_1/diagrams/architecture.png,Co,"AI dung khung draw.io; tu xuat PNG"
+2026-12-09,MSSV 24110056,24110056,"Kiem tra LabRole; tao S3 (input/, output/), SQS DLQ, SQS Main, ECR; gan tag; chup 5 anh; End Lab",1.0,1.0,Hoan thanh,week_1/docs/05-evidence_and_review.md,Khong,"Tu thao tac Console luc 10:52-11:17"
+2026-12-09,MSSV 24110056,24110056,"Hoan thien 05-08, worklog.csv va ra soat README.md, 00-plan.md",1.5,1.5,Hoan thanh,week_1/docs/08-week1-assignment-and-time.md,Co,"Tong 8.5 gio; xong 11:18-12:48"
