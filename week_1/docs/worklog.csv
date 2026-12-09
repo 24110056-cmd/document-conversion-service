@@ -1,1 +1,19 @@
+# Worklog — Tuần 1
 
+- **Sinh viên:** MSSV `24110056` (nhóm 1 người)
+- **Đề tài:** Document Format Conversion Service (`DOCX/XLSX → PDF, images` trên Lambda)
+- **Tổng thời lượng:** `8.5` giờ (đạt yêu cầu `≥ 8` giờ/tuần)
+
+| Ngày | Khung giờ | Đầu việc | Sản phẩm | Số giờ |
+| :--- | :--- | :--- | :--- | :---: |
+| `08/12/2026` | `19:00–21:00` | Nghiên cứu dịch vụ (Lambda container, ECR, S3, SQS, API Gateway) & giới hạn Learner Lab | Ghi chú nghiên cứu | `2.0` |
+| `08/12/2026` | `21:00–23:30` | Viết `00`–`04`, chốt luồng `input/<target_format>/<file_id>/` | `week_1/docs/00`–`04` | `2.5` |
+| `09/12/2026` | `08:30–10:00` | Vẽ sơ đồ kiến trúc, xuất ảnh & nhúng vào `02-architecture.md` | `architecture.drawio`, `architecture.png` | `1.5` |
+| `09/12/2026` | `10:45–11:45` | Kiểm tra `LabRole`; tạo S3 (`input/`, `output/`), SQS DLQ, SQS Main, ECR; gắn tag; chụp 5 ảnh; `End Lab` | `week_1/evidence/*.png` | `1.0` |
+| `09/12/2026` | `13:30–15:00` | Hoàn thiện `05`–`08`, `worklog.md`, rà soát `00-plan.md` và `README.md` | `05`–`08`, `worklog.md`, `README.md` | `1.5` |
+| **Tổng** | | | | **`8.5`** |
+
+## Phần có LLM/AI hỗ trợ
+- Gợi ý luồng bất đồng bộ (Presigned URL, SQS + DLQ, tách đường dẫn `input/<target_format>/<file_id>/`).
+- Rà soát tài liệu `00`–`04` và soạn khung `architecture.drawio`, `05`–`08`, `worklog.md`.
+- Tự thực hiện: thao tác AWS Learner Lab (`us-east-1`), chụp minh chứng, xuất ảnh và commit GitHub.
