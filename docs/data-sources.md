@@ -1,4 +1,4 @@
-# Nguồn Dữ Liệu & Đặc Tả Giao Tiếp Hệ Thống (Data Sources & Schemas)
+# Nguồn Dữ Liệu Và Đặc Tả Giao Tiếp Hệ Thống (Data Sources & Schemas)
 
 - **Đề tài:** Document Format Conversion Service (DOCX/XLSX → PDF, Images) on AWS Lambda
 - **Sinh viên thực hiện:** Đào Nguyên Phương Thảo — MSSV: `24110056`
@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Đặc tả dữ liệu đầu vào & đầu ra (Document Formats)
+## 1. Đặc tả dữ liệu đầu vào và đầu ra (Document Formats)
 
 | Phân loại | Định dạng (MIME Type) | Giới hạn dung lượng | Nguồn gốc / Công cụ xử lý |
 | :--- | :--- | :---: | :--- |
@@ -16,7 +16,7 @@
 
 ---
 
-## 2. Cấu trúc thông điệp & API Schema (Data Contracts)
+## 2. Cấu trúc thông điệp và API Schema (Data Contracts)
 
 ### 2.1. API Cấp quyền tải lên (`POST /upload`)
 - **Request Body (JSON):**
@@ -36,7 +36,7 @@
   ```
 
 ### 2.2. Sự kiện S3 → SQS Queue Message
-Khi tệp tải lên `input/<file_id>/<filename>`, S3 Event Notification đẩy bản tin gốc sang `doc-conversion-queue-24110056` (kèm metadata định dạng đích gắn trên S3 Object `x-amz-meta-target-format`).
+Khi tệp tải lên `input/<target_format>/<file_id>/<filename>`, S3 Event Notification đẩy bản tin gốc sang `doc-conversion-queue-24110056`. Worker tách chuỗi S3 key để lấy `target_format` và `file_id`.
 
 ### 2.3. API Truy xuất kết quả (`GET /result/{file_id}`)
 - **Response khi hoàn tất (`200 OK`):**
@@ -52,11 +52,12 @@ Khi tệp tải lên `input/<file_id>/<filename>`, S3 Event Notification đẩy 
     }
   }
   ```
+- **Nguồn `timing_ms`:** Worker ghi ra CloudWatch Logs và lưu kèm `output/<file_id>/timing.json` để `GET /result/{file_id}` đọc lại mà không cần DynamoDB.
 
 ---
 
-## 3. Tài liệu kỹ thuật AWS & Thư viện tham chiếu chính thức
-- **AWS Lambda Container Images:** Sử dụng base image chính thức từ Amazon ECR Public Gallery (`public.ecr.aws/lambda/python:3.11`) và AWS Lambda Runtime Interface Client (`awslambdaric`).
-- **AWS SDK for Python (`boto3`):** Sử dụng `s3.generate_presigned_url()`, `s3.download_file()`, `s3.upload_file()` và sự kiện `SQSEvent` cho Lambda trigger.
-- **Headless LibreOffice CLI:** Tài liệu tham số dòng lệnh chuyển đổi không giao diện (`--headless`, `--convert-to`, `-env:UserInstallation`).
+## 3. Tài liệu kỹ thuật AWS và Thư viện tham chiếu chính thức
+- **AWS Lambda Container Images:** Xem [AWS Lambda container images docs](https://amazon.com "AWS Lambda container images documentation"); sử dụng base image chính thức từ Amazon ECR Public Gallery (`public.ecr.aws/lambda/python:3.11`) đã tích hợp sẵn Runtime Interface Client (chỉ cài riêng `awslambdaric` nếu dùng base Debian/Ubuntu).
+- **AWS SDK for Python (`boto3`):** Xem [boto3 S3 docs](https://amazonaws.com "boto3 S3 client documentation"); sử dụng `s3.generate_presigned_url()`, `s3.download_file()`, `s3.upload_file()` và sự kiện `SQSEvent` cho Lambda trigger.
+- **Headless LibreOffice CLI:** Xem [LibreOffice command-line guide](https://libreoffice.org "LibreOffice start parameters CLI"); tài liệu tham số dòng lệnh chuyển đổi không giao diện (`--headless`, `--convert-to`, `-env:UserInstallation`).
 - **Ràng buộc AWS Academy Learner Lab:** Giới hạn vùng `us-east-1`, phân quyền qua `LabRole` và chính sách quản lý chi phí theo thẻ `Project`/`Owner`.
