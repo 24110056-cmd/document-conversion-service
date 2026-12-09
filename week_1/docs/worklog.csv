@@ -1,6 +1,6 @@
 ngay,sinh_vien,ma_sinh_vien,nhiem_vu,gio_du_kien,gio_thuc_te,trang_thai,minh_chung,ai_ho_tro,ghi_chu
-2026-12-08,MSSV 24110056,24110056,"Nghien cuu dich vu (Lambda container, ECR, S3, SQS, API Gateway) va gioi han Learner Lab",2.0,2.0,Hoan thanh,week_1/docs/01-requirements.md,Co,"Chot vung us-east-1, LabRole, file <= 20 MB"
-2026-12-08,MSSV 24110056,24110056,"Viet 00-04 va chot luong input/<target_format>/<file_id>/",2.5,2.5,Hoan thanh,week_1/docs/02-architecture.md,Co,"AI goi y Presigned URL + SQS + DLQ"
-2026-12-09,MSSV 24110056,24110056,"Ve so do kien truc va chen vao 02-architecture.md",1.5,1.5,Hoan thanh,week_1/diagrams/architecture.png,Co,"AI dung khung draw.io; tu xuat PNG"
+2026-12-08,MSSV 24110056,24110056,"Nghien cuu dich vu (Lambda container, ECR, S3, SQS, API Gateway) va gioi han Learner Lab",2.0,2.0,Hoan thanh,week_1/docs/01-requirements.md,Co,"Tra cuu gioi han API Gateway, SQS, LabRole"
+2026-12-08,MSSV 24110056,24110056,"Viet 00-04 va chot luong input/<target_format>/<file_id>/",2.5,2.5,Hoan thanh,week_1/docs/02-architecture.md,Co,"Ra soat cau chu va kiem tra logic luong"
+2026-12-09,MSSV 24110056,24110056,"Ve so do kien truc va chen vao 02-architecture.md",1.5,1.5,Hoan thanh,week_1/diagrams/architecture.png,Khong,"Tu ve draw.io va xuat PNG"
 2026-12-09,MSSV 24110056,24110056,"Kiem tra LabRole; tao S3 (input/, output/), SQS DLQ, SQS Main, ECR; gan tag; chup 5 anh; End Lab",1.0,1.0,Hoan thanh,week_1/docs/05-evidence_and_review.md,Khong,"Tu thao tac Console luc 10:52-11:17"
-2026-12-09,MSSV 24110056,24110056,"Hoan thien 05-08, worklog.csv va ra soat README.md, 00-plan.md",1.5,1.5,Hoan thanh,week_1/docs/08-week1-assignment-and-time.md,Co,"Tong 8.5 gio; xong 11:18-12:48"
+2026-12-09,MSSV 24110056,24110056,"Hoan thien 05-08, worklog.csv va ra soat README.md, 00-plan.md",1.5,1.5,Hoan thanh,week_1/docs/08-week1-assignment-and-time.md,Co,"Ra soat chinh ta va tinh nhat quan; tong 8.5 gio"
