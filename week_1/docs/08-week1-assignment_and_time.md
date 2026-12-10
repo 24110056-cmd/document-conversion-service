@@ -27,12 +27,11 @@
 
 | Hạng mục | Số giờ |
 | :--- | :---: |
-| Nghiên cứu dịch vụ & ràng buộc Learner Lab | `2.0` |
-| Viết `00`–`04` & chốt luồng `input/<target_format>/<file_id>/` | `2.5` |
-| Vẽ sơ đồ kiến trúc & chèn vào `02-architecture.md` | `1.5` |
+| Nghiên cứu dịch vụ & ràng buộc Learner Lab | `chưa có mốc bắt đầu/kết thúc` |
+| Viết `00`–`04` & chốt luồng `input/<target_format>/<file_id>/` | `chưa có mốc bắt đầu/kết thúc` |
+| Vẽ sơ đồ kiến trúc & chèn vào `02-architecture.md` | `chưa có lịch sử sửa riêng` |
 | Dựng S3, SQS DLQ, SQS Main, ECR & chụp 5 ảnh minh chứng | `1.0` |
-| Hoàn thiện `05`–`08`, `worklog.csv` & rà soát `README.md`, `00-plan.md` | `1.5` |
-| **Tổng** | **`8.5`** |
+| Hoàn thiện `05`–`08`, `worklog.csv` & rà soát `README.md`, `00-plan.md` | `chưa có mốc bắt đầu/kết thúc` |
 
 ## 4. Phần có LLM/AI hỗ trợ
 - Tra cứu nhanh giới hạn dịch vụ (API Gateway, SQS, `LabRole`) và rà soát lỗi chính tả, tính nhất quán giữa các tệp tài liệu.
