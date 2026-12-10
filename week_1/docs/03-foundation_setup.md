@@ -12,9 +12,11 @@
 
 Trước khi khởi tạo bất kỳ tài nguyên nào trên AWS Console, cần đảm bảo tuân thủ 4 quy chuẩn bắt buộc sau:
 1. **Khu vực triển khai (AWS Region):** `us-east-1` (US East - N. Virginia).
-2. **Quy tắc gắn thẻ định danh (Resource Tagging):** Toàn bộ tài nguyên phải được gắn đủ 2 cặp Key–Value:
+2. **Quy tắc gắn thẻ định danh (Resource Tagging):** Các tài nguyên được khởi tạo cho dự án và hỗ trợ gắn thẻ phải có đủ 2 cặp Key–Value:
    - `Project` = `DocConversionService`
    - `Owner` = `24110056`
+
+   Riêng `LabRole` là IAM Role có sẵn của AWS Academy Learner Lab, được sử dụng lại và không phải tài nguyên do sinh viên khởi tạo.
 3. **Phân quyền (IAM):** Sử dụng trực tiếp `LabRole` có sẵn của Learner Lab (`arn:aws:iam::<ACCOUNT_ID>:role/LabRole`), tuyệt đối không tạo mới IAM User hoặc IAM Role.
 4. **Cấu hình mạng (Network):** Dùng hạ tầng mặc định của AWS; chưa dựng VPC hay NAT Gateway riêng vì bài toán chưa cần subnet nội bộ và để tránh tốn phí.
 
@@ -23,7 +25,7 @@ Trước khi khởi tạo bất kỳ tài nguyên nào trên AWS Console, cần 
 ## 2. Danh mục thông số khởi tạo tài nguyên Tuần 1
 
 ### 2.1. Kiểm tra IAM `LabRole`
-- **Mục đích:** Xác nhận `LabRole` tồn tại và có các chính sách quyền cần thiết phục vụ cho Lambda, S3, SQS, ECR và CloudWatch ở các tuần tiếp theo.
+- **Mục đích:** Xác nhận `LabRole` có sẵn trong AWS Academy Learner Lab và ghi nhận ARN để sử dụng khi triển khai Lambda. Các quyền truy cập dịch vụ cần thiết sẽ được đối chiếu trong giai đoạn triển khai và tích hợp.
 - **Thao tác:** Truy cập **IAM → Roles → `LabRole`**, sao chép ARN phục vụ cấu hình triển khai.
 - **Minh chứng dự kiến:** `week_1/evidence/01-iam-labrole.png`
 
@@ -52,9 +54,9 @@ Triển khai theo thứ tự tạo DLQ trước để lấy ARN gán vào Redriv
 2. **Main Processing Queue:**
    - **Tên hàng đợi:** `doc-conversion-queue-24110056`
    - **Loại (Type):** `Standard`
-   - **Visibility timeout:** `300 seconds` (5 phút — đảm bảo lớn hơn thời gian chạy tối đa của Converter Lambda khi xử lý tệp nặng bằng LibreOffice).
+  - **Visibility timeout:** `300 seconds` (5 phút — cấu hình thực tế khi khởi tạo Main Queue ở Tuần 1; sẽ được đánh giá và điều chỉnh khi tích hợp Lambda Converter ở Tuần 2).
    - **Dead-letter queue (Redrive Policy):** `Enabled` → Trỏ tới ARN của `doc-conversion-dlq-24110056`.
-   - **Maximum receives:** `2` (thử lại tối đa 2 lần; nếu vẫn lỗi do tệp hỏng/corrupt thì đẩy bản tin sang DLQ).
+   - **Maximum receives:** `2` (cấu hình thực tế ở Tuần 1; thông điệp được nhận tối đa 2 lần trước khi chuyển sang DLQ nếu vẫn chưa được xử lý thành công).
    - **Tags:** `Project=DocConversionService`, `Owner=24110056`
    - **Minh chứng dự kiến:** `week_1/evidence/03a-sqs-dlq-tags.png`, `week_1/evidence/03b-sqs-main-tags.png`
 
