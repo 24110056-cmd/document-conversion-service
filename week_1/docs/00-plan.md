@@ -29,18 +29,26 @@ Hoàn thiện toàn bộ phần nghiên cứu dịch vụ, thiết kế kiến t
 | **Amazon SQS** | Hàng đợi điều phối (`Main Queue`) + Hàng đợi lỗi (`DLQ`) | Tách biệt luồng nhận file và xử lý nặng để tránh timeout API Gateway; DLQ giữ lại các tệp bị hỏng (corrupt files). |
 | **AWS Lambda (Container)** | Chạy API Handler và Worker chuyển đổi (Python + LibreOffice) | Dùng **Container Image** (tối đa 10 GB) thay vì ZIP (250 MB) để chứa trọn bộ Headless LibreOffice; cấp phát **RAM ≥ 2 GB**. |
 | **Amazon ECR** | Kho lưu trữ Docker Image (`Private Repository`) | Quản lý phiên bản image của Lambda Worker trên vùng `us-east-1`. |
-| **IAM (`LabRole`)** | Role thực thi cho các dịch vụ AWS | Tuân thủ quy định Learner Lab: sử dụng sẵn `LabRole`, tuyệt đối không tạo mới IAM User/Role. |
+| **IAM (`LabRole`)** | Role thực thi được gán cho các Lambda Function để truy cập tài nguyên AWS theo quyền được cấp. | Tuân thủ quy định Learner Lab: sử dụng `LabRole` có sẵn, không tạo IAM User/Role mới. Quyền API Gateway gọi Lambda và S3 gửi sự kiện sang SQS được kiểm soát riêng bằng cơ chế resource-based policy tương ứng. |
 
 ---
 
 ## 3. Luồng dữ liệu hệ thống (Data Flow Design)
 
-1. **Bước 1 — Cấp quyền tải lên:** Client gửi yêu cầu `POST /upload` tới **API Gateway** → **API Lambda** sinh `file_id` duy nhất và tạo *S3 Presigned URL* trỏ tới đường dẫn `input/<target_format>/<file_id>/<filename>`.
-2. **Bước 2 — Upload tệp nguồn:** Client dùng Presigned URL tải trực tiếp tệp văn phòng (`DOCX` hoặc `XLSX`, dung lượng ≤ 20 MB) lên **S3 Bucket**.
-3. **Bước 3 — Kích hoạt hàng đợi:** Sự kiện `s3:ObjectCreated:*` tại tiền tố `input/` tự động đẩy thông điệp JSON (chứa `bucket`, `key`) vào **SQS Main Queue**; Worker tách chuỗi `key` để lấy `target_format` và `file_id`.
-4. **Bước 4 — Chuyển đổi bất đồng bộ:** **Converter Lambda** (Image từ **ECR**, RAM ≥ 2 GB) lấy thông điệp từ SQS, tải tệp về `/tmp/<file_id>/`, chạy lệnh `libreoffice --headless --convert-to pdf` (nếu `target_format` là ảnh thì tách tiếp trang PDF bằng `pdftoppm`), ghi nhận thời gian xử lý theo từng định dạng, tải kết quả lên **S3 (`output/<file_id>/`)** và dọn `/tmp/<file_id>/` trong `finally`.
-5. **Bước 5 — Xử lý lỗi tệp hỏng (Corrupt Files):** Nếu tệp bị lỗi cấu trúc khiến LibreOffice trả về mã lỗi, Lambda ném ngoại lệ để SQS thử lại tối đa `2` lần; nếu vẫn thất bại, thông điệp được chuyển sang **SQS Dead-Letter Queue (DLQ)**.
-6. **Bước 6 — Truy xuất kết quả:** Client gọi `GET /result/{file_id}` qua **API Gateway** → **API Lambda** kiểm tra tệp trong `output/<file_id>/` (hoặc trạng thái lỗi) và trả về Presigned URL để tải kết quả.
+1. **Bước 1 — Cấp quyền tải lên và khởi tạo trạng thái:** Client gửi yêu cầu `POST /upload` tới **API Gateway**. **API Handler Lambda** kiểm tra thông tin đầu vào, sinh `file_id` duy nhất, tạo S3 Presigned URL trỏ tới đường dẫn `input/<target_format>/<file_id>/<filename>` và khởi tạo `status.json` tại `output/<file_id>/status.json` với trạng thái `PROCESSING`.
+
+2. **Bước 2 — Upload tệp nguồn:** Client sử dụng Presigned URL để tải trực tiếp tệp văn phòng (`DOCX` hoặc `XLSX`, dung lượng không vượt quá 20 MB) lên **S3 Bucket** tại tiền tố `input/`.
+
+3. **Bước 3 — Kích hoạt hàng đợi:** Sự kiện `s3:ObjectCreated:*` tại tiền tố `input/` tự động gửi thông điệp chứa thông tin `bucket` và `key` vào **SQS Main Queue**. Worker phân tích S3 key để xác định `target_format`, `file_id` và tên tệp nguồn.
+
+4. **Bước 4 — Chuyển đổi bất đồng bộ:** **Converter Lambda** (Container Image lưu trên **ECR**, RAM dự kiến từ 2 GB) nhận thông điệp từ SQS, tải tệp về `/tmp/<file_id>/` và thực hiện chuyển đổi bằng `libreoffice --headless --convert-to pdf`. Nếu định dạng đầu ra là ảnh, hệ thống tiếp tục sử dụng `pdftoppm` để tách các trang PDF thành ảnh. Worker ghi nhận thời gian xử lý, tải kết quả lên S3 tại `output/<file_id>/`, cập nhật `status.json` thành `COMPLETED` và dọn dẹp thư mục tạm trong `finally`.
+
+5. **Bước 5 — Xử lý tệp lỗi và chuyển vào DLQ:** Nếu tệp bị hỏng hoặc quá trình chuyển đổi phát sinh lỗi, Converter Lambda ghi nhận lỗi và ném ngoại lệ để SQS thực hiện cơ chế nhận lại thông điệp theo cấu hình `Maximum receives = 2`. Khi vượt ngưỡng nhận lại, SQS tự động chuyển thông điệp sang **Dead-Letter Queue (DLQ)**. Một **DLQ Handler Lambda** được cấu hình tiếp nhận thông điệp từ DLQ, lấy `file_id`, cập nhật `status.json` thành `FAILED` và ghi thông tin lỗi vào CloudWatch Logs. Sau khi xử lý DLQ thành công, thông điệp có thể được SQS xóa khỏi DLQ theo cơ chế xử lý thông điệp của hàng đợi.
+
+6. **Bước 6 — Truy xuất kết quả:** Client gọi `GET /result/{file_id}` thông qua **API Gateway**. **API Handler Lambda** đọc `status.json` trong S3 để xác định trạng thái hiện tại:
+   - Nếu `PROCESSING`: trả về thông báo tài liệu đang chờ hoặc đang được xử lý.
+   - Nếu `COMPLETED`: trả về trạng thái thành công, Presigned URL để tải kết quả và thông tin thời gian xử lý từ `timing.json`.
+   - Nếu `FAILED`: trả về trạng thái thất bại và thông báo lỗi phù hợp.
 
 ---
 
