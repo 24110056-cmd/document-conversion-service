@@ -2,7 +2,6 @@ AWSTemplateFormatVersion: '2010-09-09'
 Description: >
   Week 1 Foundation Infrastructure for Document Format Conversion Service
   (DOCX/XLSX -> PDF, Images) on AWS Lambda - Student: Dao Nguyen Phuong Thao (24110056)
-
 Parameters:
   ProjectName:
     Type: String
@@ -12,9 +11,7 @@ Parameters:
     Type: String
     Default: '24110056'
     Description: Student ID for Owner tag
-
 Resources:
-  # 1. Amazon S3 Bucket for input documents and converted outputs
   DocumentStorageBucket:
     Type: AWS::S3::Bucket
     Properties:
@@ -33,25 +30,21 @@ Resources:
           Value: !Ref ProjectName
         - Key: Owner
           Value: !Ref OwnerId
-
-  # 2. Amazon SQS Dead-Letter Queue (DLQ) for corrupt/failed files
   ConversionDeadLetterQueue:
     Type: AWS::SQS::Queue
     Properties:
       QueueName: !Sub 'doc-conversion-dlq-${OwnerId}'
-      MessageRetentionPeriod: 345600 # 4 days
+      MessageRetentionPeriod: 345600
       Tags:
         - Key: Project
           Value: !Ref ProjectName
         - Key: Owner
           Value: !Ref OwnerId
-
-  # 3. Amazon SQS Main Processing Queue
   ConversionMainQueue:
     Type: AWS::SQS::Queue
     Properties:
       QueueName: !Sub 'doc-conversion-queue-${OwnerId}'
-      VisibilityTimeout: 300 # 5 minutes (>= Lambda Converter timeout)
+      VisibilityTimeout: 300
       RedrivePolicy:
         deadLetterTargetArn: !GetAtt ConversionDeadLetterQueue.Arn
         maxReceiveCount: 2
@@ -60,8 +53,6 @@ Resources:
           Value: !Ref ProjectName
         - Key: Owner
           Value: !Ref OwnerId
-
-  # 4. Amazon ECR Private Repository for LibreOffice Lambda Container Image
   ConverterEcrRepository:
     Type: AWS::ECR::Repository
     Properties:
@@ -73,7 +64,6 @@ Resources:
           Value: !Ref ProjectName
         - Key: Owner
           Value: !Ref OwnerId
-
 Outputs:
   S3BucketName:
     Description: Name of the S3 bucket for document storage
