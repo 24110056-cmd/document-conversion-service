@@ -16,11 +16,11 @@ Xây dựng dịch vụ chuyển đổi định dạng tài liệu văn phòng (
 ## 2. Yêu cầu chức năng (Functional Requirements)
 
 - **FR-01 — API Tải tệp lên (Upload API):**
-  Cung cấp endpoint cho phép Client yêu cầu tải tệp nguồn (`DOCX` hoặc `XLSX`, dung lượng tối đa **20 MB**) thông qua S3 Presigned URL và nhận về mã định danh tác vụ (`file_id`).
+  Cung cấp endpoint cho phép Client yêu cầu tải tệp nguồn (`DOCX` hoặc `XLSX`, dung lượng tối đa **20 MB**) thông qua S3 Presigned URL và nhận về mã định danh tác vụ (`file_id`). API Handler phải ràng buộc dung lượng cho phép khi tạo thông tin tải lên; Converter Worker kiểm tra lại kích thước tệp trong S3 trước khi thực hiện chuyển đổi và từ chối tệp vượt giới hạn.
 - **FR-02 — Chuyển đổi định dạng tài liệu (Document Conversion):**
   Tự động kích hoạt Worker Lambda khi có tệp mới tải lên S3; chạy `libreoffice --headless` để chuyển đổi sang định dạng đích (`PDF` hoặc `PNG`/`JPG`) và lưu kết quả vào thư mục đầu ra trên S3.
 - **FR-03 — Xử lý bất đồng bộ qua hàng đợi (SQS Queue Processing):**
-  Tách biệt luồng tiếp nhận tệp và luồng chuyển đổi qua Amazon SQS để tránh lỗi hết thời gian chờ (timeout 29 giây) của API Gateway đối với các tệp nặng.
+  Tách biệt luồng tiếp nhận tệp và luồng chuyển đổi qua Amazon SQS để tránh phụ thuộc vào thời gian chờ phản hồi của API Gateway REST API (timeout mặc định 29 giây), đặc biệt đối với các tệp cần nhiều thời gian xử lý.
 - **FR-04 — Đo lường hiệu năng xử lý (Per-File-Type Timing):**
   Ghi nhận thời gian xử lý thực tế (tính bằng mili-giây/giây) phân tách theo từng loại định dạng tệp đầu vào (`DOCX` vs `XLSX`) và đầu ra (`PDF` vs `Images`) vào hệ thống log.
 - **FR-05 — Xử lý lỗi tệp hỏng (Corrupt-File Error Handling):**
@@ -34,7 +34,9 @@ Xây dựng dịch vụ chuyển đổi định dạng tài liệu văn phòng (
 
 ### 3.1. Thông số kỹ thuật bắt buộc
 - **Dịch vụ AWS sử dụng:** Amazon API Gateway, AWS Lambda (Container Image), Amazon ECR, Amazon S3, Amazon SQS.
-- **Cấu hình Lambda Converter:** Bộ nhớ cấp phát **RAM ≥ 2 GB** (2048 MB trở lên) để đảm bảo LibreOffice khởi chạy và xử lý mượt mà tệp 20 MB trong thư mục `/tmp`.
+- **Cấu hình Lambda Converter:**
+  - Bộ nhớ cấp phát **RAM ≥ 2 GB (2048 MB trở lên)** để cung cấp tài nguyên CPU và bộ nhớ phù hợp cho quá trình chạy LibreOffice.
+  - Dung lượng lưu trữ tạm `/tmp` dự kiến cấu hình **≥ 1024 MB** để chứa tệp nguồn, tệp PDF trung gian và các ảnh được tạo ra trong quá trình chuyển đổi. Cấu hình thực tế sẽ được kiểm tra bằng các tệp kiểm thử.
 - **Giới hạn kích thước đầu vào:** Hỗ trợ tệp kiểm thử có dung lượng **≤ 20 MB**.
 
 ### 3.2. Ràng buộc môi trường AWS Academy Learner Lab
