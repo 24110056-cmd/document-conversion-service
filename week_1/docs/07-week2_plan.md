@@ -12,7 +12,7 @@
 | Thứ tự | Công việc | Kết quả cần kiểm tra |
 | :---: | :--- | :--- |
 | 1 | Viết `Dockerfile` cài LibreOffice, font tiếng Việt và công cụ tách trang PDF sang ảnh (`poppler-utils` / `PyMuPDF`). | Build chạy được ở local, không lỗi thiếu thư viện hay vỡ dấu tiếng Việt. |
-| 2 | Đăng nhập ECR và push image lên `151055672046.dkr.ecr.us-east-1.https://amazonaws.com`. | Thấy image tag mới trong repo `doc-converter-lambda`. |
+| 2 | Đăng nhập ECR và push image lên `151055672046.dkr.ecr.us-east-1.amazonaws.com/doc-converter-lambda`. | Thấy image tag mới trong repo `doc-converter-lambda`. |
 | 3 | Tạo Converter Lambda từ image (`LabRole`, RAM `>= 2048 MB`, Timeout `180s`, `HOME=/tmp`), dọn `/tmp/<file_id>/` trong `finally`. | Gọi thử tạo được đầu ra trong `output/` và không phình `/tmp` khi chạy lại. |
 | 4 | Thêm SQS Access Policy cho `s3.amazonaws.com` và bật S3 Event Notification trên `input/`. | Tải tệp vào `input/<target_format>/<file_id>/` tự đẩy bản tin sang `doc-conversion-queue-24110056`. |
 | 5 | Tạo API Handler Lambda (`POST /upload`, `GET /result/{file_id}`) và nối API Gateway. | Nhận được Presigned PUT URL để tải tệp `<= 20 MB` và Presigned GET URL khi có kết quả. |
