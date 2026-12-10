@@ -39,21 +39,60 @@
 Khi tệp tải lên `input/<target_format>/<file_id>/<filename>`, S3 Event Notification đẩy bản tin gốc sang `doc-conversion-queue-24110056`. Worker tách chuỗi S3 key để lấy `target_format` và `file_id`.
 
 ### 2.3. API Truy xuất kết quả (`GET /result/{file_id}`)
-- **Response khi hoàn tất (`200 OK`):**
-  ```json
-  {
-    "file_id": "550e8400-e29b-41d4-a716-446655440000",
-    "status": "COMPLETED",
-    "download_url": "https://amazonaws.com...",
-    "timing_ms": {
-      "download": 120,
-      "convert": 3450,
-      "upload": 180
-    }
-  }
-  ```
-- **Nguồn `timing_ms`:** Worker ghi ra CloudWatch Logs và lưu kèm `output/<file_id>/timing.json` để `GET /result/{file_id}` đọc lại mà không cần DynamoDB.
 
+API sử dụng `file_id` để truy vấn trạng thái và kết quả chuyển đổi của tài liệu.
+
+Hệ thống quản lý ba trạng thái:
+
+- `PROCESSING`: Tài liệu đã được tiếp nhận và đang chờ hoặc đang được xử lý.
+- `COMPLETED`: Tài liệu đã chuyển đổi thành công.
+- `FAILED`: Quá trình chuyển đổi thất bại sau khi kết thúc các lần thử lại theo cấu hình SQS.
+
+**a. Response khi đang xử lý (`200 OK`):**
+
+```json
+{
+  "file_id": "550e8400-e29b-41d4-a716-446655440000",
+  "status": "PROCESSING",
+  "message": "Tài liệu đang được xử lý."
+}
+```
+
+**b. Response khi hoàn tất (`200 OK`):**
+
+```json
+{
+  "file_id": "550e8400-e29b-41d4-a716-446655440000",
+  "status": "COMPLETED",
+  "download_url": "https://example.com/download",
+  "timing_ms": {
+    "download": 120,
+    "convert": 3450,
+    "upload": 180
+  }
+}
+```
+
+**c. Response khi thất bại (`200 OK`):**
+
+```json
+{
+  "file_id": "550e8400-e29b-41d4-a716-446655440000",
+  "status": "FAILED",
+  "message": "Không thể chuyển đổi tài liệu."
+}
+```
+
+**d. Quy ước lưu trữ trạng thái và thời gian xử lý:**
+
+- Trạng thái xử lý được lưu tại `output/<file_id>/status.json`.
+- Thời gian xử lý được lưu riêng tại `output/<file_id>/timing.json`.
+- Khi tiếp nhận tài liệu, hệ thống khởi tạo trạng thái `PROCESSING`.
+- Khi chuyển đổi thành công, Worker cập nhật trạng thái thành `COMPLETED` và lưu kết quả.
+- Khi xử lý thất bại sau các lần thử lại, hệ thống cập nhật trạng thái thành `FAILED`.
+- API `GET /result/{file_id}` đọc `status.json` để xác định trạng thái hiện tại. Khi trạng thái là `COMPLETED`, API trả thêm đường dẫn tải kết quả và thông tin thời gian xử lý.
+
+Worker ghi thông tin đo lường vào CloudWatch Logs và lưu tại `output/<file_id>/timing.json` để API truy xuất mà không cần DynamoDB.
 ---
 
 ## 3. Tài liệu kỹ thuật AWS và Thư viện tham chiếu chính thức
