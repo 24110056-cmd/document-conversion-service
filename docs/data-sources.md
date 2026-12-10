@@ -91,12 +91,15 @@ Hệ thống quản lý ba trạng thái:
 - Khi chuyển đổi thành công, Worker cập nhật trạng thái thành `COMPLETED` và lưu kết quả.
 - Khi xử lý thất bại sau các lần thử lại, hệ thống cập nhật trạng thái thành `FAILED`.
 - API `GET /result/{file_id}` đọc `status.json` để xác định trạng thái hiện tại. Khi trạng thái là `COMPLETED`, API trả thêm đường dẫn tải kết quả và thông tin thời gian xử lý.
+- Khi thông điệp xử lý thất bại và được SQS chuyển sang DLQ, một Lambda xử lý DLQ sẽ tiếp nhận thông điệp, lấy `file_id` và cập nhật `status.json` thành `FAILED`.
+- Lambda xử lý DLQ chỉ thực hiện cập nhật trạng thái thất bại; thông điệp gốc vẫn được giữ trong DLQ để phục vụ kiểm tra và xử lý lỗi.
 
 Worker ghi thông tin đo lường vào CloudWatch Logs và lưu tại `output/<file_id>/timing.json` để API truy xuất mà không cần DynamoDB.
 ---
 
 ## 3. Tài liệu kỹ thuật AWS và Thư viện tham chiếu chính thức
-- **AWS Lambda Container Images:** Xem [AWS Lambda container images docs](https://amazon.com "AWS Lambda container images documentation"); sử dụng base image chính thức từ Amazon ECR Public Gallery (`public.ecr.aws/lambda/python:3.11`) đã tích hợp sẵn Runtime Interface Client (chỉ cài riêng `awslambdaric` nếu dùng base Debian/Ubuntu).
-- **AWS SDK for Python (`boto3`):** Xem [boto3 S3 docs](https://amazonaws.com "boto3 S3 client documentation"); sử dụng `s3.generate_presigned_url()`, `s3.download_file()`, `s3.upload_file()` và sự kiện `SQSEvent` cho Lambda trigger.
-- **Headless LibreOffice CLI:** Xem [LibreOffice command-line guide](https://libreoffice.org "LibreOffice start parameters CLI"); tài liệu tham số dòng lệnh chuyển đổi không giao diện (`--headless`, `--convert-to`, `-env:UserInstallation`).
-- **Ràng buộc AWS Academy Learner Lab:** Giới hạn vùng `us-east-1`, phân quyền qua `LabRole` và chính sách quản lý chi phí theo thẻ `Project`/`Owner`.
+
+- **AWS Lambda Container Images:** Xem [AWS Lambda container images documentation](https://docs.aws.amazon.com/lambda/latest/dg/images-create.html). Sử dụng base image chính thức `public.ecr.aws/lambda/python:3.11`, đã tích hợp Runtime Interface Client (RIC). Chỉ cần cài riêng RIC nếu sử dụng base image không phải AWS Lambda base image.
+- **AWS SDK for Python (`boto3`):** Xem [Boto3 S3 documentation](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3.html). Sử dụng `s3.generate_presigned_url()`, `s3.download_file()` và `s3.upload_file()` để thao tác với S3.
+- **Headless LibreOffice CLI:** Xem [LibreOffice command-line parameters](https://help.libreoffice.org/latest/vi/text/shared/guide/start_parameters.html). Tham khảo các tham số `--headless`, `--convert-to` và `-env:UserInstallation` để thực hiện chuyển đổi tài liệu không cần giao diện đồ họa.
+- **Ràng buộc AWS Academy Learner Lab:** Sử dụng vùng `us-east-1`, phân quyền thông qua `LabRole` và quản lý tài nguyên theo các thẻ `Project` và `Owner`.
