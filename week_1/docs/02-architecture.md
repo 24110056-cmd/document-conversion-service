@@ -71,7 +71,23 @@ Hệ thống áp dụng mô hình **Event-Driven Serverless Architecture** kết
 
 ---
 
-## 4. Khai báo minh bạch sử dụng AI
+## 4. Sơ đồ quy trình hoạt động (Workflow Diagram)
+
+Sơ đồ dưới đây minh họa trình tự hoạt động tổng thể của Document Conversion Service, từ khi Client gửi yêu cầu tải tài liệu lên, hệ thống tiếp nhận và chuyển đổi tài liệu bất đồng bộ, cho đến khi Client truy vấn trạng thái và tải kết quả.
+
+![Document Conversion Service Workflow](../diagrams/workflow-diagram.png)
+
+**Các luồng xử lý chính:**
+
+- **Upload Flow:** Client gửi yêu cầu `POST /upload`, nhận Presigned PUT URL và tải tài liệu trực tiếp lên S3.
+- **Conversion Flow:** S3 gửi sự kiện đến SQS Main Queue, kích hoạt Converter Worker Lambda thực hiện chuyển đổi.
+- **Success Flow:** Tệp kết quả được lưu vào S3, trạng thái cập nhật thành `COMPLETED` và thông tin thời gian được ghi vào `timing.json`.
+- **Failure Flow:** SQS thực hiện retry theo Redrive Policy. Khi vượt quá `maxReceiveCount`, thông điệp được chuyển vào DLQ để DLQ Handler Lambda cập nhật trạng thái `FAILED`.
+- **Result Retrieval Flow:** Client gọi `GET /result/{file_id}` để kiểm tra trạng thái và nhận Presigned GET URL nếu chuyển đổi thành công.
+
+Sơ đồ quy trình hoạt động bổ trợ cho sơ đồ kiến trúc tổng thể: sơ đồ kiến trúc thể hiện các thành phần và mối quan hệ kết nối, trong khi Workflow Diagram thể hiện trình tự xử lý và các nhánh thành công, thất bại của hệ thống.
+
+## 5. Khai báo minh bạch sử dụng AI
 
 - **Hỗ trợ từ AI (LLM):** Tra cứu giới hạn dịch vụ (API Gateway, SQS, Lambda container) và rà soát câu chữ, bảng quyết định kiến trúc.
 - **Tự thực hiện bởi sinh viên:** Chốt mô hình Presigned URL + SQS + DLQ, thiết kế luồng dữ liệu 6 bước, phân chia tiền tố S3 và vẽ sơ đồ kiến trúc.
